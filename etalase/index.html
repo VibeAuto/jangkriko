@@ -374,5 +374,191 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+
+
+
+  <!-- Tambahkan CSS ini di dalam <style> jika ingin menyembunyikan scrollbar horizontal -->
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<!-- Pop-up Informasi Penting: Tanaman Herbal -->
+<div
+  id="herbalModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="herbalModalTitle"
+  class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm transition-opacity duration-300"
+>
+  <div class="relative w-full max-w-lg bg-white border border-stone-200 rounded-3xl shadow-2xl overflow-hidden">
+    <!-- Modal Header -->
+    <div class="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-stone-100">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wide">
+          Info Penting
+        </span>
+        <h2 id="herbalModalTitle" class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">
+          Tersedia Juga Tanaman Herbal Pilihan
+        </h2>
+      </div>
+      <button
+        id="closeHerbalModalBtn"
+        type="button"
+        aria-label="Tutup pop-up"
+        class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-slate-600 flex items-center justify-center transition cursor-pointer shrink-0"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="p-5">
+      <p class="text-sm text-slate-600 leading-relaxed mb-4">
+        Selain melayani pembelian jangkrik, kami juga menyediakan tanaman herbal yaitu
+        <strong class="text-slate-900">Pohon 7 Duri</strong>,
+        <strong class="text-slate-900">Daun Ungu</strong>, dan
+        <strong class="text-slate-900">Daun Angkung</strong>.
+      </p>
+
+      <!-- Galeri Foto Geser ke Samping -->
+      <div class="relative mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-slate-500">Geser ke samping untuk melihat foto tanaman &rarr;</span>
+          <div class="flex items-center gap-1.5">
+            <button
+              id="scrollLeftBtn"
+              type="button"
+              aria-label="Geser foto ke kiri"
+              class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="scrollRightBtn"
+              type="button"
+              aria-label="Geser foto ke kanan"
+              class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-700 flex items-center justify-center transition cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="herbalGallery"
+          class="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 no-scrollbar"
+        >
+          <!-- Foto 1: Pohon 7 Duri -->
+          <figure class="snap-start shrink-0 w-56 sm:w-60 bg-stone-50 border border-stone-200 rounded-2xl overflow-hidden">
+            <img
+              src="images/pohon-7-duri.jpg"
+              alt="Tanaman Herbal Pohon 7 Duri"
+              class="w-full h-36 object-cover"
+            />
+            <figcaption class="px-3 py-2 text-xs font-bold text-slate-800 text-center">
+              Pohon 7 Duri
+            </figcaption>
+          </figure>
+
+          <!-- Foto 2: Daun Ungu -->
+          <figure class="snap-start shrink-0 w-56 sm:w-60 bg-stone-50 border border-stone-200 rounded-2xl overflow-hidden">
+            <img
+              src="images/daun-ungu.jpg"
+              alt="Tanaman Herbal Daun Ungu"
+              class="w-full h-36 object-cover"
+            />
+            <figcaption class="px-3 py-2 text-xs font-bold text-slate-800 text-center">
+              Daun Ungu
+            </figcaption>
+          </figure>
+
+          <!-- Foto 3: Daun Angkung -->
+          <figure class="snap-start shrink-0 w-56 sm:w-60 bg-stone-50 border border-stone-200 rounded-2xl overflow-hidden">
+            <img
+              src="images/daun-angkung.jpg"
+              alt="Tanaman Herbal Daun Angkung"
+              class="w-full h-36 object-cover"
+            />
+            <figcaption class="px-3 py-2 text-xs font-bold text-slate-800 text-center">
+              Daun Angkung
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2">
+        <a
+          href="https://jangkrik.web.id/produk/tanaman-herbal"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold shadow-sm transition"
+        >
+          <span>Lihat Produk</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <button
+          id="dismissHerbalModalBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-sm font-medium transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Script Kontrol Pop-up & Geser Foto -->
+<script>
+  (function () {
+    const modal = document.getElementById('herbalModal');
+    const openBtn = document.getElementById('openHerbalPopupBtn'); // Opsional jika ada tombol pembuka di header
+    const closeBtn = document.getElementById('closeHerbalModalBtn');
+    const dismissBtn = document.getElementById('dismissHerbalModalBtn');
+    const gallery = document.getElementById('herbalGallery');
+    const scrollLeftBtn = document.getElementById('scrollLeftBtn');
+    const scrollRightBtn = document.getElementById('scrollRightBtn');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    dismissBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+    scrollLeftBtn.addEventListener('click', function () {
+      gallery.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+
+    scrollRightBtn.addEventListener('click', function () {
+      gallery.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  })();
+</script>
 </body>
 </html>
