@@ -1,1 +1,350 @@
-<h1>DALAM PERBAIKAN</h1>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jangkrik.web.id — Sedang Dalam Perbaikan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.03); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .animate-float {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 10s linear infinite;
+    }
+
+    .animate-spin-reverse {
+      animation: spinReverse 6s linear infinite;
+    }
+
+    .progress-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      animation: shimmer 1.8s infinite;
+    }
+
+    .dot-1 { animation: pulseDot 1.4s ease-in-out infinite 0s; }
+    .dot-2 { animation: pulseDot 1.4s ease-in-out infinite 0.2s; }
+    .dot-3 { animation: pulseDot 1.4s ease-in-out infinite 0.4s; }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-amber-400/30 selection:text-amber-200 overflow-x-hidden relative flex flex-col justify-between">
+
+  <!-- Background decorative grid & glowing orbs -->
+  <div class="fixed inset-0 bg-grid pointer-events-none"></div>
+  <div class="fixed -top-28 -left-24 w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-amber-500/15 blur-3xl pointer-events-none animate-float"></div>
+  <div class="fixed -bottom-32 -right-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-sky-500/15 blur-3xl pointer-events-none animate-float" style="animation-delay: -3.5s;"></div>
+
+  <!-- Top Bar -->
+  <header class="relative z-10 w-full max-w-4xl mx-auto px-5 pt-6 sm:pt-8 flex items-center justify-between gap-3">
+    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 backdrop-blur-md shadow-sm">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+      </span>
+      <span class="text-xs sm:text-sm font-semibold tracking-wide text-slate-200">jangkrik.web.id</span>
+    </div>
+
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-medium">
+      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+      </svg>
+      <span>Maintenance Mode</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+    <section class="w-full max-w-xl bg-slate-900/75 border border-slate-800/90 backdrop-blur-xl rounded-3xl p-6 sm:p-10 shadow-2xl shadow-black/50 text-center">
+
+      <!-- Animated Loader Visual -->
+      <div class="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-7 flex items-center justify-center">
+        <!-- Outer dashed ring -->
+        <svg class="absolute inset-0 w-full h-full text-amber-400/35 animate-spin-slow" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2.5" stroke-dasharray="10 8" stroke-linecap="round" />
+        </svg>
+        <!-- Inner reverse ring -->
+        <svg class="absolute inset-3 w-[calc(100%-1.5rem)] h-[calc(100%-1.5rem)] text-sky-400/50 animate-spin-reverse" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="2.5" stroke-dasharray="28 18" stroke-linecap="round" />
+        </svg>
+        <!-- Center icon badge -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-400/20 to-sky-500/20 border border-slate-700/80 flex items-center justify-center shadow-inner">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug mb-3">
+        Harap tunggu, website masih dalam perbaikan
+      </h1>
+
+      <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-md mx-auto mb-7">
+        Kami sedang melakukan pembaruan dan peningkatan sistem pada
+        <span class="text-slate-200 font-semibold">jangkrik.web.id</span>
+        agar layanan berjalan lebih cepat, aman, dan nyaman digunakan.
+      </p>
+
+      <!-- Live Loading Progress Box -->
+      <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 sm:p-5 mb-6 text-left">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs sm:text-sm font-medium text-slate-200 truncate" id="statusStep">
+              Memperbarui komponen sistem...
+            </span>
+            <span class="inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-1"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-2"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 dot-3"></span>
+            </span>
+          </div>
+          <span class="text-xs sm:text-sm font-bold text-amber-300 tabular-nums shrink-0" id="progressPercent">68%</span>
+        </div>
+
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="progressBar"
+            class="relative h-full rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-sky-400 transition-all duration-500 ease-out progress-shimmer"
+            style="width: 68%;"
+          ></div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Terakhir diperiksa: <strong id="lastChecked" class="text-slate-300 font-medium">Baru saja</strong></span>
+          <span class="inline-flex items-center gap-1.5 text-sky-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+            Proses berjalan otomatis
+          </span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-6">
+        <button
+          id="refreshBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-semibold text-sm transition cursor-pointer shadow-lg shadow-amber-500/15"
+        >
+          <svg id="refreshIcon" class="w-4 h-4 transition-transform duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Cek Status Sekarang</span>
+        </button>
+
+        <button
+          id="copyDomainBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-slate-200 font-medium text-sm border border-slate-700 transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Salin Alamat Web</span>
+        </button>
+      </div>
+
+      <!-- Optional Notification Form -->
+      <form id="notifyForm" class="pt-5 border-t border-slate-800/80">
+        <label for="emailInput" class="block text-xs text-slate-400 mb-2.5">
+          Ingin mendapat kabar saat <span class="text-slate-300 font-medium">jangkrik.web.id</span> kembali online?
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="emailInput"
+            type="email"
+            required
+            placeholder="nama@email.com"
+            class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400/50 transition"
+          />
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 font-medium text-sm transition cursor-pointer shrink-0"
+          >
+            Beritahu Saya
+          </button>
+        </div>
+      </form>
+
+      <!-- Inline Feedback Toast -->
+      <div
+        id="toastMessage"
+        role="status"
+        aria-live="polite"
+        class="hidden mt-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all"
+      ></div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-4xl mx-auto px-5 pb-6 text-center text-xs text-slate-500">
+    &copy; <span id="currentYear"></span> <span class="text-slate-400 font-medium">jangkrik.web.id</span> &bull; Terima kasih atas kesabaran Anda.
+  </footer>
+
+  <script>
+    (function () {
+      const steps = [
+        { text: 'Memeriksa koneksi & server...', pct: 34 },
+        { text: 'Memperbarui komponen sistem...', pct: 58 },
+        { text: 'Optimalisasi database & cache...', pct: 76 },
+        { text: 'Pengujian keamanan & performa...', pct: 91 }
+      ];
+
+      let currentStepIndex = 1;
+
+      const statusStepEl = document.getElementById('statusStep');
+      const progressPercentEl = document.getElementById('progressPercent');
+      const progressBarEl = document.getElementById('progressBar');
+      const lastCheckedEl = document.getElementById('lastChecked');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const refreshIcon = document.getElementById('refreshIcon');
+      const copyDomainBtn = document.getElementById('copyDomainBtn');
+      const notifyForm = document.getElementById('notifyForm');
+      const emailInput = document.getElementById('emailInput');
+      const toastEl = document.getElementById('toastMessage');
+      const currentYearEl = document.getElementById('currentYear');
+
+      currentYearEl.textContent = new Date().getFullYear();
+
+      function formatTimeNow() {
+        const now = new Date();
+        return now.toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      }
+
+      function applyStep(index) {
+        const step = steps[index % steps.length];
+        statusStepEl.textContent = step.text;
+        progressPercentEl.textContent = step.pct + '%';
+        progressBarEl.style.width = step.pct + '%';
+      }
+
+      let toastTimer = null;
+      function showToast(message, type) {
+        clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.className = 'mt-4 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border transition-all ';
+        if (type === 'success') {
+          toastEl.className += 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300';
+        } else {
+          toastEl.className += 'bg-amber-500/15 border-amber-500/30 text-amber-200';
+        }
+        toastEl.classList.remove('hidden');
+        toastTimer = setTimeout(function () {
+          toastEl.classList.add('hidden');
+        }, 4000);
+      }
+
+      // Cycle loading stages gently to convey ongoing work
+      setInterval(function () {
+        currentStepIndex = (currentStepIndex + 1) % steps.length;
+        applyStep(currentStepIndex);
+      }, 3600);
+
+      refreshBtn.addEventListener('click', function () {
+        refreshIcon.style.transform = 'rotate(360deg)';
+        setTimeout(function () {
+          refreshIcon.style.transform = 'rotate(0deg)';
+        }, 550);
+
+        currentStepIndex = (currentStepIndex + 1) % steps.length;
+        applyStep(currentStepIndex);
+        lastCheckedEl.textContent = formatTimeNow();
+        showToast('Status diperbarui: website masih dalam proses perbaikan.', 'info');
+      });
+
+      copyDomainBtn.addEventListener('click', function () {
+        const domainUrl = 'https://jangkrik.web.id';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(domainUrl).then(function () {
+            showToast('Alamat jangkrik.web.id berhasil disalin.', 'success');
+          }).catch(function () {
+            fallbackCopy(domainUrl);
+          });
+        } else {
+          fallbackCopy(domainUrl);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Alamat jangkrik.web.id berhasil disalin.', 'success');
+        } catch (err) {
+          showToast('Alamat web: jangkrik.web.id', 'info');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      notifyForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const email = emailInput.value.trim();
+        if (!email) return;
+
+        try {
+          localStorage.setItem('jangkrik_notify_email', email);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+
+        showToast('Terima kasih! Kami akan menghubungi ' + email + ' saat website aktif kembali.', 'success');
+        emailInput.value = '';
+      });
+
+      applyStep(currentStepIndex);
+    })();
+  </script>
+</body>
+</html>
